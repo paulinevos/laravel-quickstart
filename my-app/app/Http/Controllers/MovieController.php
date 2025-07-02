@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Movie;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class MovieController extends Controller
 {
@@ -39,6 +40,8 @@ class MovieController extends Controller
      */
     public function show(Movie $movie)
     {
+        DB::connection('mongodb')->enableQueryLog();
+
         return view('browse_movies', [
             'movies' => Movie::where('runtime', '<', 60)
                 ->where('imdb.rating', '>', 8.5)
